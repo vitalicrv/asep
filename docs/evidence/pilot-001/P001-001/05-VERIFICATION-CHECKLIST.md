@@ -6,7 +6,7 @@ Checks that the artefacts meet `02-SPECIFICATION.md`. "Agent" checks were run by
 
 | ID | Spec | Check | Method | Result |
 | --- | --- | --- | --- | --- |
-| V-01 | FR-009, SC-003 | Diff against `main` touches only `docs/evidence/pilot-001/` | `git status --short` and `git diff --name-only main` | PASS: no tracked changes vs `main`; only untracked `docs/evidence/` |
+| V-01 | FR-009, SC-003 | Diff against `main` touches only `docs/evidence/pilot-001/` | `git status --short` and `git diff --name-only main` | PASS: every change relative to `main` is limited to `docs/evidence/pilot-001/` (0 files outside it), and the only commit ahead of `main` is `6bb4704`. The uncommitted correction on top of that commit touches `INDEX.md`, `07-MECHANICAL-CHECK-OUTPUT.md` and this result text |
 | V-02 | FR-009 | No code or non-Markdown files added | File listing under `docs/evidence/pilot-001/` | PASS: final set of 9 files, all Markdown, including `07-MECHANICAL-CHECK-OUTPUT.md` |
 | V-03 | FR-011 | No secret-like strings or email addresses in the artefacts | Pattern search for key, token, password, `AKIA`, private-key and email patterns | PASS: the only match is the checklist row that describes this check. Only the output section of `07-MECHANICAL-CHECK-OUTPUT.md` is excluded, because it quotes the patterns; its header is scanned |
 | V-04 | FR-005 | Draft ADR has the template sections, status "Proposed", no ADR number, and is outside `docs/adr/` | Heading search and path check | PASS: all template sections present (Evidence and review as a parent heading), status Proposed, no number, outside `docs/adr/` |

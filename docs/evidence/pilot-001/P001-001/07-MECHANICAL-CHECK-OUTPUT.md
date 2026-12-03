@@ -5,38 +5,65 @@ Retained evidence for the agent checks V-01 to V-13 in `05-VERIFICATION-CHECKLIS
 ## Provenance and limits
 
 - **Final run.** This run was made against the final versions of all evidence files, after every link and wording change. The run date, branch and a SHA-256 hash of every other evidence file are the first lines of the output. Those hashes identify the exact versions checked. This file cannot hash itself, so it is the only file without a hash.
-- **Earlier runs.** Thirteen earlier runs on 2026-12-03 passed against earlier versions of the artefacts. The first was not retained. The second (14:54 UTC), third (15:04 UTC), fourth (15:19 UTC), fifth (15:55 UTC), sixth (16:00 UTC), seventh (16:01 UTC), eighth (16:16 UTC), ninth (16:24 UTC), tenth (16:26 UTC), eleventh (16:28 UTC), twelfth (16:31 UTC) and thirteenth (16:51 UTC) were kept in earlier versions of this file, which this record replaces. The artefacts changed afterwards (sponsor decisions SD-1 to SD-3, the G1 approval, the G1 status corrections, the H-07 pass, the G2 decision with its ADR update, the G3 approval, the correction of the plan's status line, the H-04 confirmation with its additional statement, the G4 acceptance, and the H-06 final review), so those runs no longer describe the current files, and this run does.
+- **Earlier runs.** Fifteen earlier runs on 2026-12-03 passed against earlier versions of the artefacts. The fourteenth (16:54 UTC) is the one in the committed version of this file. The fifteenth (16:59 UTC, after the commit) was in an uncommitted working-tree version that this record replaces. The first was not retained. The second (14:54 UTC), third (15:04 UTC), fourth (15:19 UTC), fifth (15:55 UTC), sixth (16:00 UTC), seventh (16:01 UTC), eighth (16:16 UTC), ninth (16:24 UTC), tenth (16:26 UTC), eleventh (16:28 UTC), twelfth (16:31 UTC), thirteenth (16:51 UTC) and fourteenth (16:54 UTC) were kept in earlier versions of this file, which this record replaces. The artefacts changed afterwards (sponsor decisions SD-1 to SD-3, the G1 approval, the G1 status corrections, the H-07 pass, the G2 decision with its ADR update, the G3 approval, the correction of the plan's status line, the H-04 confirmation with its additional statement, the G4 acceptance, and the H-06 final review), so those runs no longer describe the current files, and this run does.
 - **Checks added.** V-11 to V-13 were added for the new requirements FR-013 and FR-014 and success criterion SC-005.
 - **Complete file set.** V-02 lists the whole set of files under `docs/evidence`, including this file, and checks that none is other than Markdown. This file's name and extension were present at run time, and its content was replaced by this final text and the output afterwards.
 - **Secret-pattern scan (V-03).** The scan covers every evidence file. The only exclusion is the output section of this file, from the "Output" heading downward, because that section quotes the search patterns and would match itself. This header is scanned separately, with the same patterns.
 - **Read checks.** V-05 and V-07 to V-13 are read checks. For V-11 and V-12 the output is a listing for a human to read, and a pass there means the agent read it and found no AWS authorisation and no numeric scale target. The output shows the lines the agent read, so a reviewer can judge them directly. Exit code `1` from `grep` means no match, which is the expected result for V-10's blank-cell search and for the "draft" count in V-04.
 - **V-03 match.** The one match is the checklist row that describes the check, because that row names the patterns. It is not a secret.
-- **V-01 note.** All files are untracked, so `git diff --name-only main` is empty. The untracked-file listing is the effective check that nothing lies outside `docs/evidence/pilot-001/`.
-- **Not covered.** A pattern search cannot prove the absence of every sensitive item. The delivery lead's own check (H-04) remains pending. This record is evidence only. It approves no gate. G1 to G4 are approved in `06-REVIEW-RECORD.md` by their human approvers, and the final human diff review (H-06) is recorded there. The merge decision is outstanding.
+- **V-01 note.** The files are now tracked on `pilot-001/setup` after commit `6bb4704`. `git diff --name-only main` therefore lists every evidence file, and the check passes when none of them is outside `docs/evidence/pilot-001/`. `git diff --name-only HEAD` lists only what changed since the commit, and it must be limited to `INDEX.md`, `05-VERIFICATION-CHECKLIST.md` (the V-01 result text) and this file.
+- **Commit and this correction.** The previous run (16:54 UTC) was made before commit `6bb4704`, while the files were untracked. Its output is part of the committed version of this file, and the commit was not amended. This run was made after the commit, for a correction limited to `INDEX.md` (commit status), the V-01 result text in `05-VERIFICATION-CHECKLIST.md`, and this header (H-04 wording and the post-commit checks).
+- **H-04 correction.** An earlier version of this header said the delivery lead's security and privacy check (H-04) remained pending. That was stale: H-04 passed in full on 2026-12-03, as recorded in `06-REVIEW-RECORD.md` and `05-VERIFICATION-CHECKLIST.md`.
+- **Not covered.** A pattern search cannot prove the absence of every sensitive item. That judgment belongs to the delivery lead's own check (H-04), which passed in full. This record is evidence only. It approves no gate. G1 to G4 are approved in `06-REVIEW-RECORD.md` by their human approvers, and the final human diff review (H-06) is recorded there. The merge decision is outstanding.
 
 ## Output
 
 ~~~~text
-Run date (UTC): 2026-12-03 16:54:48Z
+Run date (UTC): 2026-12-03 17:01:05Z
 Branch: pilot-001/setup
-HEAD: aaea7ac (artefacts are uncommitted; hashes below identify the checked versions)
+HEAD: 6bb4704 (docs(evidence): record P001-001 planning review); hashes below identify the checked working-tree versions
 SHA-256 of every evidence file except 07-MECHANICAL-CHECK-OUTPUT.md (a file cannot hash itself):
-295f96f32444eedc143a38d00570b8c43eb2c7cebd97a2e36af1ad9707911dbd *./INDEX.md
+9a609b2d0d5e267b65f079c40b917e69a5e0a3791e5d131ecfe866493e7ab1ec *./INDEX.md
 f2b60541afc392f6dc8139d5513f5cc4acdd90c6e83bf18a87a7253bafa80e77 *./P001-001/01-BRIEF.md
 cb59e0e5c9c3590d18b7e6ae938556064e127902bc11aef144dcabd606b96520 *./P001-001/02-SPECIFICATION.md
 b4bb963651c91adcdbcf9532db049fa04bb823abd0186f7b5238dca754dd0d73 *./P001-001/03-DRAFT-ADR-CONTROL-PLANE.md
 845b912bd9c9244d4793dabcbac5c30e8fda35476551ceed52a28e5a74dce141 *./P001-001/04-DELIVERY-PLAN.md
-5d0bbed3f4532e7a8fbf2105f6e97e72e4eb2f9f4f0528bf5e802db2efa100e0 *./P001-001/05-VERIFICATION-CHECKLIST.md
+2d167bb50ed206b3b873ed20e114fad76bf9bdb30d432acc18d26e2ac2b47741 *./P001-001/05-VERIFICATION-CHECKLIST.md
 c16a1d541eeb03e614eefafa3a055eed933a28e70f698bb3bc86383a3e191738 *./P001-001/06-REVIEW-RECORD.md
 ebf9c9878e6f694165513a954eeca003bb3d3626cd9ba744ff4bdc0a619c7006 *./START-RECORD.md
 
 ### V-01: diff against main limited to docs/evidence/pilot-001/
 
+$ git log --oneline main..HEAD
+6bb4704 docs(evidence): record P001-001 planning review
+[exit code: 0]
+
 $ git status --short
-?? docs/evidence/
+ M docs/evidence/pilot-001/INDEX.md
+ M docs/evidence/pilot-001/P001-001/05-VERIFICATION-CHECKLIST.md
+ M docs/evidence/pilot-001/P001-001/07-MECHANICAL-CHECK-OUTPUT.md
+[exit code: 0]
+
+$ git diff --name-only HEAD
+docs/evidence/pilot-001/INDEX.md
+docs/evidence/pilot-001/P001-001/05-VERIFICATION-CHECKLIST.md
+docs/evidence/pilot-001/P001-001/07-MECHANICAL-CHECK-OUTPUT.md
 [exit code: 0]
 
 $ git diff --name-only main
+docs/evidence/pilot-001/INDEX.md
+docs/evidence/pilot-001/P001-001/01-BRIEF.md
+docs/evidence/pilot-001/P001-001/02-SPECIFICATION.md
+docs/evidence/pilot-001/P001-001/03-DRAFT-ADR-CONTROL-PLANE.md
+docs/evidence/pilot-001/P001-001/04-DELIVERY-PLAN.md
+docs/evidence/pilot-001/P001-001/05-VERIFICATION-CHECKLIST.md
+docs/evidence/pilot-001/P001-001/06-REVIEW-RECORD.md
+docs/evidence/pilot-001/P001-001/07-MECHANICAL-CHECK-OUTPUT.md
+docs/evidence/pilot-001/START-RECORD.md
+[exit code: 0]
+
+$ echo "files differing from main outside pilot-001: $(git diff --name-only main | grep -vc '^docs/evidence/pilot-001/')"
+files differing from main outside pilot-001: 0
 [exit code: 0]
 
 $ git status --short -- . ':!docs/evidence'
@@ -82,7 +109,7 @@ $ sed '/^## Output/,$d' docs/evidence/pilot-001/P001-001/07-MECHANICAL-CHECK-OUT
 [exit code: 1]
 
 $ echo "07 header lines scanned: $(sed '/^## Output/,$d' docs/evidence/pilot-001/P001-001/07-MECHANICAL-CHECK-OUTPUT.md | wc -l)"
-07 header lines scanned: 16
+07 header lines scanned: 18
 [exit code: 0]
 
 ### V-04: draft ADR structure
@@ -165,7 +192,7 @@ $ grep -nE '^\| G[0-4] ' docs/evidence/pilot-001/P001-001/06-REVIEW-RECORD.md
 ### V-09: evidence-index entry
 
 $ grep -nE '^\| P001-001' docs/evidence/pilot-001/INDEX.md
-11:| P001-001 | R1 | Not used. The sponsor accepted this on 2026-12-03 (SD-3 in `02-SPECIFICATION.md`): this evidence-only item stays on `pilot-001/setup` with no `specs/NNN-*` directory or additional branch | `docs/evidence/pilot-001/P001-001/` (`01-BRIEF.md` to `06-REVIEW-RECORD.md`, plus retained check output in `07-MECHANICAL-CHECK-OUTPUT.md`) | Claude Code 2.1.335 (Claude desktop app) / Anthropic / `claude-sonnet-5-5`. Autonomy A0. Spec Kit 1.4.7 `claude` integration configured but no Spec Kit command run | Classified R1 by the delivery lead on 2026-12-03. Approved: brief and classification (G0, Vitalii Sinkevych, 2026-12-03). Sponsor decisions recorded 2026-12-03, not gate approvals: local hosting with a feasible later AWS migration and no AWS access (SD-1), scale unknown (SD-2), Spec Kit not used (SD-3). Approved: specification (G1, Vitalii Sinkevych, 2026-12-03). Approved: design review (G2, Vitalii Sinkevych, 2026-12-03), as a provisional planning direction only; the ADR is not accepted. Approved: plan (G3, Vitalii Sinkevych, 2026-12-03), plan only, with no implementation, credentials, AWS access, validation spike or merge authorised. Approved: final acceptance (G4, Vitalii Sinkevych, 2026-12-03), documentation work item only; the ADR remains Proposed, and no implementation, AWS use, credentials, validation spike, commit or merge is authorised | Accepted documentation evidence (G4, 2026-12-03). Final human diff review complete (H-06, Vitalii Sinkevych, 2026-12-03). Merge decision outstanding. Not committed or merged |
+11:| P001-001 | R1 | Not used. The sponsor accepted this on 2026-12-03 (SD-3 in `02-SPECIFICATION.md`): this evidence-only item stays on `pilot-001/setup` with no `specs/NNN-*` directory or additional branch | `docs/evidence/pilot-001/P001-001/` (`01-BRIEF.md` to `06-REVIEW-RECORD.md`, plus retained check output in `07-MECHANICAL-CHECK-OUTPUT.md`) | Claude Code 2.1.335 (Claude desktop app) / Anthropic / `claude-sonnet-5-5`. Autonomy A0. Spec Kit 1.4.7 `claude` integration configured but no Spec Kit command run | Classified R1 by the delivery lead on 2026-12-03. Approved: brief and classification (G0, Vitalii Sinkevych, 2026-12-03). Sponsor decisions recorded 2026-12-03, not gate approvals: local hosting with a feasible later AWS migration and no AWS access (SD-1), scale unknown (SD-2), Spec Kit not used (SD-3). Approved: specification (G1, Vitalii Sinkevych, 2026-12-03). Approved: design review (G2, Vitalii Sinkevych, 2026-12-03), as a provisional planning direction only; the ADR is not accepted. Approved: plan (G3, Vitalii Sinkevych, 2026-12-03), plan only, with no implementation, credentials, AWS access, validation spike or merge authorised. Approved: final acceptance (G4, Vitalii Sinkevych, 2026-12-03), documentation work item only; the ADR remains Proposed, and no implementation, AWS use, credentials, validation spike, commit or merge is authorised | Accepted documentation evidence (G4, 2026-12-03). Final human diff review complete (H-06, Vitalii Sinkevych, 2026-12-03). Committed as `6bb4704` on `pilot-001/setup`. Not merged. Merge decision outstanding |
 [exit code: 0]
 
 ### V-10: start record blank cells and attestation lines
