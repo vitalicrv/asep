@@ -1,23 +1,21 @@
 # Project Status
 
-**Baseline status:** Foundation defined.
+**Baseline status:** Governance foundation and Methodology v1.0 defined; ready for controlled pilot validation.
 
 ## Established
 
-- Product vision and engineering methodology.
+- Vision, scope, a lifecycle outline and Methodology v1.0 phase cards.
 - Architecture and governance principles.
-- Initial ADRs for specifications, bounded autonomy and evidence.
+- Accepted ADRs for specifications, bounded autonomy, evidence, repository governance, risk classification and a tool-agnostic methodology.
 - Spec Kit and agent operating guidance.
 
 ## Next milestones
 
-1. Select an initial pilot workflow and measurable success criteria.
-2. Create the first repository-level constitution and specification.
-3. Implement evidence capture and approval-gate integrations.
-4. Review pilot outcomes before expanding autonomy.
+1. Assign a team for PILOT-001 and complete its start record in the ASEP repository.
+2. Configure the Spec Kit adapter and the repository evidence location.
+3. Run the A0, R0/R1 workflow for up to four weeks, aiming for ten representative briefs.
+4. Review pilot outcomes before authorising code changes or expanding autonomy.
 
 ## Open decisions
 
-- Initial deployment environment and identity model.
-- Evidence retention and data classification policy.
-- Measures for quality, cost, latency and human intervention.
+- See [DECISION_BACKLOG.md](DECISION_BACKLOG.md) for owned, sequenced open decisions.

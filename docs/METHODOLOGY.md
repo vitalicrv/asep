@@ -1,4 +1,6 @@
-# ASEP Methodology
+# ASEP Methodology — Lifecycle Outline
+
+This is the tool-agnostic lifecycle outline for Methodology v1.0. The detailed [phase cards](engineering/METHODOLOGY_V1_PHASE_CARDS.md), [role catalogue](engineering/ROLE_CATALOGUE.md) and [Spec Kit mapping](engineering/SPECKIT_MAPPING.md) define the initial operating model.
 
 ## Lifecycle
 
@@ -15,5 +17,5 @@
 
 - Each phase consumes explicit inputs and produces reviewable outputs.
 - Parallel work is allowed only where dependencies and merge ownership are clear.
-- A failed verification returns work to the narrowest phase that can correct it.
+- A failed verification returns work to the narrowest phase that can correct it; it does not automatically terminate the overall change.
 - Completion means acceptance criteria and required evidence are satisfied.
