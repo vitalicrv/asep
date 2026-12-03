@@ -1,8 +1,10 @@
-# Product Vision
+# Vision and Scope
 
 ## Purpose
 
-ASEP makes AI-assisted software development dependable at organisational scale. It coordinates specialised agents as an engineering system rather than treating a chat session as the unit of work.
+ASEP makes AI-assisted software development dependable at organisational scale. Its first deliverable is a methodology and governance baseline, rather than a hosted product or agent runtime. It coordinates specialised-agent work as an engineering system rather than treating a chat session as the unit of work.
+
+Future software may support ASEP, but product form, orchestration topology, runtime and model-provider choices remain undecided.
 
 ## Users
 

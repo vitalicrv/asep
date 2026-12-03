@@ -1,11 +1,13 @@
 # ADR-001: Use specification-first delivery
 
 **Status:** Accepted  
+**Date:** 2026-12-03  
+**Decider:** ASEP project owner  
 **Context:** AI-generated implementation can move quickly but drifts without stable intent and acceptance criteria.
 
 ## Decision
 
-Every material change begins with a proportionate specification containing the problem, scope, constraints, acceptance criteria and verification approach.
+Every R1–R3 change begins with a specification containing the problem, scope, constraints, acceptance criteria and verification approach. R0 changes follow repository practice. The assigned risk class determines the minimum specification depth.
 
 ## Consequences
 
